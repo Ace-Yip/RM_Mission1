@@ -8,8 +8,11 @@
 #ifndef TASK_LED_H_
 #define TASK_LED_H_
 
-//任务LED翻转所需要的代码
-void vLED_ToggleTask(void *pvParameters);
+//对于变量进行宏定义便于理解和管理
+#define LED_TOGGLE_PERIOD_MS 500
 
+
+//任务LED翻转所需要的代码
+void vLED_Start_ToggleTask(void);
 
 #endif /* TASK_LED_H_ */

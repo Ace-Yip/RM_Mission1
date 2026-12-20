@@ -95,11 +95,7 @@ int main(void)
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
 
-  //创建LED0 500ms翻转电平任务
-  xTaskCreate(vLED_ToggleTask,"LED0Toggle_500ms",128,NULL,1,NULL);
-
-  //启动FreeRTOS任务
-  vTaskStartScheduler();
+  vLED_Start_ToggleTask();
 
   /* USER CODE END 2 */
 
