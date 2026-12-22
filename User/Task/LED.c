@@ -34,10 +34,4 @@ void vLED_Start_ToggleTask(void)
 		  //如果创建任务失败则进入错误中断，停止执行任务
 		  Error_Handler();
 	  }
-
-	  //启动FreeRTOS任务
-	  vTaskStartScheduler();
-
-	  //当调度器异常时，程序继续下行，进入错误中断函数，停止执行任务
-	  Error_Handler();
 }

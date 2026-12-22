@@ -18,8 +18,10 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "dma.h"
+#include "usart.h"
 #include "gpio.h"
-
+#include "RingBuffer.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -93,10 +95,35 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
+  MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
 
   vLED_Start_ToggleTask();
+  {
+      RingBuffer_t rb;
+      const uint8_t input[] = {1, 2, 3, 4, 5};
+      uint8_t output[8] = {0};
+      uint16_t written_len;
+      uint16_t read_len;
+      uint16_t count;
+      uint16_t free_len;
 
+      RingBuffer_Init(&rb);
+
+      written_len = RingBuffer_Write(&rb, input, sizeof(input));
+      read_len = RingBuffer_Read(&rb, output, 3U);
+      count = RingBuffer_Count(&rb);
+      free_len = RingBuffer_Free(&rb);
+
+      /* 在这一行打断点，停下后看变量 */
+      (void)count;
+      (void)free_len;
+  }
+
+  vLED_Start_ToggleTask();
+  vTaskStartScheduler();
+  Error_Handler();
   /* USER CODE END 2 */
 
   /* Infinite loop */
